@@ -1,0 +1,26 @@
+name: Maha CI Pipeline
+
+on:
+  push:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run linting
+        run: flake8 calculator.py test_calculator.py
+
+      - name: Run unit tests
+        run: python -m unittest test_calculator.py -v
